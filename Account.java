@@ -14,7 +14,7 @@ private static HashSet<Long> usedIDs = new HashSet<>();
 
 
 //class cunstroctor
-private Account (String AccountOwnerFullName , String AccountOwnerEmaile,String AccountOwnerPhoneNumber){
+public Account (String AccountOwnerFullName , String AccountOwnerEmaile,String AccountOwnerPhoneNumber){
 this.AccountOwnerFullName=AccountOwnerFullName;
 this.AccountOwnerEmaile=AccountOwnerEmaile;
 this.AccountOwnerPhoneNumber=AccountOwnerPhoneNumber;
