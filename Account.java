@@ -1,4 +1,8 @@
 //This is the model
+
+import java.util.HashSet;
+import java.util.Random;
+
 public class Account{
 private long AccountID;
 private String AccountOwnerFullName;
@@ -15,7 +19,7 @@ this.AccountOwnerFullName=AccountOwnerFullName;
 this.AccountOwnerEmaile=AccountOwnerEmaile;
 this.AccountOwnerPhoneNumber=AccountOwnerPhoneNumber;
 this.Balance =0;
-this.Account=true;
+this.Active=true;
 this.AccountID=generateUniqueID();
 }
 
@@ -51,10 +55,10 @@ return 0.0;
 
 //Trancfer Function
 public boolean Trancfer(Account receiver,double amount){
-if(!this.isActiveAccount){
+if(!this.isActiveAccount()){
     return false;
 }
-if(!receiver.isActiveAccount){
+if(!receiver.isActiveAccount()){
     return false;
 }
 if(amount<=0){
@@ -93,8 +97,8 @@ public String getAccountOwnerEmaile(){
 }
 
 
-public String getAccountOwnerFullName(){
-    return AccountOwnerFullName;
+public String getAccountOwnerPhoneNumber(){
+    return AccountOwnerPhoneNumber;
 }
 
 public long getAccountID(){
