@@ -1,8 +1,8 @@
-public class WalletFasadIml implements WalletFasad {
+public class WalletFacadeIml implements WalletFacade {
     
 private Account account;
 
-public WalletFasadIml(String AccountOwnerFullName , String AccountOwnerEmaile,String AccountOwnerPhoneNumber){
+public WalletFacadeIml(String AccountOwnerFullName , String AccountOwnerEmaile,String AccountOwnerPhoneNumber){
 
 account=new Account( AccountOwnerFullName ,AccountOwnerEmaile ,AccountOwnerPhoneNumber);
 }

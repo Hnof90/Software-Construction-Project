@@ -1,4 +1,4 @@
-public interface WalletFasad{
+public interface WalletFacade{
     
 //Addd money function returns double 
 double deposite(double amount);

@@ -1,6 +1,7 @@
 //This is the model
 
 import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.Random;
 
 public class Account{
@@ -10,7 +11,7 @@ private double Balance;
 private String AccountOwnerEmaile;
 private String AccountOwnerPhoneNumber;
 private boolean Active;
-private static HashSet<Long> usedIDs = new HashSet<>();
+private static LinkedList<Long> usedIDs = new LinkedList<>();
 
 
 //class cunstroctor
