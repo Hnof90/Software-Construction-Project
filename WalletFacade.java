@@ -9,5 +9,11 @@ boolean withdraw(double amount);
 //trancfer money return boolean
 boolean trnasferMoneyToAnotherAccount(Account receiver,double amount);
 
-    
+
+// Get current balance function
+ double getBalance();  
+
+ // Get account ID
+long getAccountID();
+
 }

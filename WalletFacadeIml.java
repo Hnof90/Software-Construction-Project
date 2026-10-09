@@ -23,4 +23,16 @@ public boolean trnasferMoneyToAnotherAccount(Account receiver,double amount){
     return account.Trancfer(receiver, amount);
 }
 
+
+// Get current balance function
+@Override
+public double getBalance() {
+    return account.getBalance();
+}
+
+    // Get account ID
+@Override
+public long getAccountID() {
+    return account.getAccountID();
+}
 }
