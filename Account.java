@@ -4,19 +4,19 @@ import java.util.Random;
 
 public class Account{
 private long AccountID;
-private String AccountOwnerFullName;
+private String accountOwnerFullName;
 private double Balance;
-private String AccountOwnerEmaile;
-private String AccountOwnerPhoneNumber;
+private String accountOwnerEmaile;
+private String accountOwnerPhoneNumber;
 private boolean Active;
 private static LinkedList<Long> usedIDs = new LinkedList<>();
 
 
 //class cunstroctor
-public Account (String AccountOwnerFullName , String AccountOwnerEmaile,String AccountOwnerPhoneNumber){
-this.AccountOwnerFullName=AccountOwnerFullName;
-this.AccountOwnerEmaile=AccountOwnerEmaile;
-this.AccountOwnerPhoneNumber=AccountOwnerPhoneNumber;
+public Account (String accountOwnerFullName , String accountOwnerEmaile,String accountOwnerPhoneNumber){
+this.accountOwnerFullName=accountOwnerFullName;
+this.accountOwnerEmaile=accountOwnerEmaile;
+this.accountOwnerPhoneNumber=accountOwnerPhoneNumber;
 this.Balance =0;
 this.Active=true;
 this.AccountID=generateUniqueID();
@@ -56,6 +56,9 @@ return false;
 
 //Trancfer Function
 public boolean Trancfer(Account receiver,double amount){
+if(receiver==this){
+    return false;
+}
 if(receiver==null){
     return false;
 }
@@ -89,16 +92,16 @@ public double getBalance(){
 
 
 public String getAccountOwnerFullName(){
-    return AccountOwnerFullName;
+    return accountOwnerFullName;
 }
 
 public String getAccountOwnerEmaile(){
-    return AccountOwnerEmaile;
+    return accountOwnerEmaile;
 }
 
 
 public String getAccountOwnerPhoneNumber(){
-    return AccountOwnerPhoneNumber;
+    return accountOwnerPhoneNumber;
 }
 
 public long getAccountID(){
