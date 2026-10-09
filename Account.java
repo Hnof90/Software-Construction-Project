@@ -1,6 +1,4 @@
 //This is the model
-
-
 import java.util.LinkedList;
 import java.util.Random;
 
@@ -38,24 +36,29 @@ return id;
 }
 
 //Deposite Function
-public double Deposite(double amount){
-if(amount>0){
-Balance+=amount;
-return Balance;}
-return 0.0;
+public boolean Deposite(double amount){
+if(this.isActiveAccount()){
+ if(amount>0){
+ Balance+=amount;
+ return true;}}
+return false;
 }
 
 //Withdraw Function
-public double Withdraw(double amount){
-if(amount>0 && amount<Balance){
-Balance-=amount;
-return Balance;
-}
-return 0.0;
+public boolean Withdraw(double amount){
+if (this.isActiveAccount()){
+ if(amount>0 && amount<=Balance){
+ Balance-=amount;
+ return true;
+}}
+return false;
 }
 
 //Trancfer Function
 public boolean Trancfer(Account receiver,double amount){
+if(receiver==null){
+    return false;
+}
 if(!this.isActiveAccount()){
     return false;
 }
@@ -78,10 +81,6 @@ return true;
 public boolean isActiveAccount(){
 return Active;
 }
-
-public void setBalance(double balance){
-      Balance=balance;
- }
 
 
 public double getBalance(){

@@ -1,10 +1,10 @@
 public interface WalletFacade{
     
-//Addd money function returns double 
-double deposite(double amount);
+//Addd money function returns boolean 
+boolean deposite(double amount);
 
-//withroaw money function returns double
-double withdraw(double amount);
+//withroaw money function returns boolean
+boolean withdraw(double amount);
 
 //trancfer money return boolean
 boolean trnasferMoneyToAnotherAccount(Account receiver,double amount);

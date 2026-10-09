@@ -2,18 +2,19 @@ public class WalletFacadeIml implements WalletFacade {
     
 private Account account;
 
-public WalletFacadeIml(String AccountOwnerFullName , String AccountOwnerEmaile,String AccountOwnerPhoneNumber){
+public WalletFacadeIml( Account account ){
 
-account=new Account( AccountOwnerFullName ,AccountOwnerEmaile ,AccountOwnerPhoneNumber);
+this.account=account;
+
 }
 
 @Override 
-public double deposite(double amount){
+public boolean deposite(double amount){
 return account.Deposite(amount);
 }
 
 @Override 
-public double withdraw(double amount){
+public boolean withdraw(double amount){
 return account.Withdraw(amount);
 }
 
