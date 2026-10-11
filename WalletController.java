@@ -26,9 +26,9 @@ public WalletController(WalletFacade walletFacade,WalletAccountManager accountMa
     // Deposit money and record the transaction
     // يتحقق ان المبلغ مب سالب ولاصفر وينفذ الايداع واذا نجح يضيفه بسجل التحويلات ويرجع عمليه التحويل
     public boolean deposit(double amount) {
-        if (amount <= 0) {
-            return false;
-        }
+        if (!Double.isFinite(amount) || amount <= 0) {
+    return false;
+}
 
         boolean success = walletFacade.deposite(amount);
 
@@ -43,9 +43,9 @@ public WalletController(WalletFacade walletFacade,WalletAccountManager accountMa
     // Withdraw money and record the transaction
 
     public boolean withdraw(double amount) {
-        if (amount <= 0) {
-            return false;
-        }
+       if (!Double.isFinite(amount) || amount <= 0) {
+    return false;
+}
 
         boolean success = walletFacade.withdraw(amount);
         if (success){
@@ -59,9 +59,9 @@ public WalletController(WalletFacade walletFacade,WalletAccountManager accountMa
     // Transfer money and record the transaction
     // ينفذ التحويل ويسجلها في سجل المرسل والمستلم واذا فشل التحويل ما يضيف اي معامله
     public boolean transfer(Account receiver, double amount) {
-        if (receiver == null || amount <= 0) {
-            return false;
-        }
+        if (receiver == null || !Double.isFinite(amount) || amount <= 0) {
+    return false;
+}
 
         boolean success =
             walletFacade.trnasferMoneyToAnotherAccount(receiver, amount);
