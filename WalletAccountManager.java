@@ -8,10 +8,7 @@ public class WalletAccountManager {
     private Map<String, Account> accounts = new HashMap<>();
 
     // Create a new account
-    public Account createAccount(
-            String fullName,
-            String email,
-            String phoneNumber) {
+    public Account createAccount(String fullName,String email,String phoneNumber) {
 
         if (fullName == null || fullName.isBlank()
                 || email == null || email.isBlank()
