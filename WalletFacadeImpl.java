@@ -1,8 +1,8 @@
-public class WalletFacadeIml implements WalletFacade {
+public class WalletFacadeImpl implements WalletFacade {
     
 private Account account;
 
-public WalletFacadeIml( Account account ){
+public WalletFacadeImpl( Account account ){
 
 this.account=account;
 

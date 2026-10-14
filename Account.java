@@ -3,11 +3,11 @@ import java.util.LinkedList;
 import java.util.Random;
 
 public class Account{
-private long accountID;
-private String accountOwnerFullName;
-private double balance;
+private final long accountID;
+private final String accountOwnerFullName;
+private  double balance;
 private String accountOwnerEmaile;
-private String accountOwnerPhoneNumber;
+private final String accountOwnerPhoneNumber;
 private boolean active;
 private static LinkedList<Long> usedIDs = new LinkedList<>();
 
