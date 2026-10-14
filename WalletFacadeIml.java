@@ -23,4 +23,20 @@ public boolean trnasferMoneyToAnotherAccount(Account receiver,double amount){
     return account.Trancfer(receiver, amount);
 }
 
+public double getBalance(){
+    return account.getBalance();
+}
+
+public AccountInfo getAccountInfo(){
+
+return new AccountInfo(
+   account.getAccountID(),
+   account.getAccountOwnerFullName(),
+   account.getAccountOwnerEmaile(),
+   account.getAccountOwnerPhoneNumber(),
+   account.getBalance(),
+   account.isActiveAccount()
+);
+}
+
 }

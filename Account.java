@@ -3,12 +3,12 @@ import java.util.LinkedList;
 import java.util.Random;
 
 public class Account{
-private long AccountID;
+private long accountID;
 private String accountOwnerFullName;
-private double Balance;
+private double balance;
 private String accountOwnerEmaile;
 private String accountOwnerPhoneNumber;
-private boolean Active;
+private boolean active;
 private static LinkedList<Long> usedIDs = new LinkedList<>();
 
 
@@ -17,9 +17,9 @@ public Account (String accountOwnerFullName , String accountOwnerEmaile,String a
 this.accountOwnerFullName=accountOwnerFullName;
 this.accountOwnerEmaile=accountOwnerEmaile;
 this.accountOwnerPhoneNumber=accountOwnerPhoneNumber;
-this.Balance =0;
-this.Active=true;
-this.AccountID=generateUniqueID();
+this.balance =0;
+this.active=true;
+this.accountID=generateUniqueID();
 }
 
 //generateUniqueID Function
@@ -39,7 +39,7 @@ return id;
 public boolean Deposite(double amount){
 if(this.isActiveAccount()){
  if(amount>0){
- Balance+=amount;
+ balance+=amount;
  return true;}}
 return false;
 }
@@ -47,8 +47,8 @@ return false;
 //Withdraw Function
 public boolean Withdraw(double amount){
 if (this.isActiveAccount()){
- if(amount>0 && amount<=Balance){
- Balance-=amount;
+ if(amount>0 && amount<=balance){
+ balance-=amount;
  return true;
 }}
 return false;
@@ -71,23 +71,23 @@ if(!receiver.isActiveAccount()){
 if(amount<=0){
     return false;
 }
-if(this.Balance<amount){
+if(this.balance<amount){
     return false;
 }
 
-this.Balance-=amount;
-receiver.Balance+=amount;
+this.balance-=amount;
+receiver.balance+=amount;
 return true;
 
 }
 
 public boolean isActiveAccount(){
-return Active;
+return active;
 }
 
 
 public double getBalance(){
-    return Balance;
+    return balance;
  }
 
 
@@ -105,7 +105,7 @@ public String getAccountOwnerPhoneNumber(){
 }
 
 public long getAccountID(){
-    return AccountID;
+    return accountID;
 }
     
 }
