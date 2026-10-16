@@ -6,30 +6,57 @@ import java.util.Set;
 public class Account{
 private final String accountID;
 private final String accountOwnerFullName;
-private  double balance;
-private String accountOwnerEmaile;
 private final String accountOwnerPhoneNumber;
+private String accountOwnerEmaile;
+private  double balance;
 private boolean active;
+// HashSet is used because it prevent dublication
 private static final Set<String> usedIDs = new HashSet<>();
 
 //Rep invariant :
-// accountID is 10 posetive numbers and nonempty and unique identefaere of the account
-// accountOwnerFullName is the acoount owner name that is nonempty String of letters ONLY and not null 
+// accountID (immutable) is 10 unique digits and nonempty and not null identefaere of the account
+// accountOwnerFullName (immutable) is the acoount owner full name that is nonempty and not null String of letters and spaces ONLY  
 // accountOwnerFullName.length<=50
-//
+// accountOwnerPhoneNumber (immutable) is nonempty String of Digits ONLY and follow this format '05x xxx xxxx' of saudi phone numbers
+// accountOwnerEmaile (mutable) is nonempty String of letters , digits , special caracters and must follow the staander format for emails 'name@example.com'
+// balance (mutable) is the wallet account amount of money that is ono-nigative number
+// active (immutable) is the wallet account statuse that is TRUE ones the object is crated
+
+
+//Abstraction Function:
+// Represents a wallet account that is uniqely idntified by "accountID" 
+// And the wallet account is belongs to a person whose full name is stored in "accountOwnerFullName"
+// The wallet owner phone number is stored in "accountOwnerPhoneNumber"
+// The wallet owner email is stored in "accountOwnerEmaile"
+// The current amount of money available in the wallet is stored in "balance"
+// The wallet considered active and could use the operations only if "active" is true 
+// The wallet considered inactive and could not use the operations if "active" is false.
 
 
 
+//class cunstroctor (Creator Operation)
+public Account (String Name ,String PhoneNumber,String Emaile){
 
-//class cunstroctor
-public Account (String accountOwnerFullName , String accountOwnerEmaile,String accountOwnerPhoneNumber){
-this.accountOwnerFullName=accountOwnerFullName;
-this.accountOwnerEmaile=accountOwnerEmaile;
-this.accountOwnerPhoneNumber=accountOwnerPhoneNumber;
+if(!isValidName(Name)){
+    throw new IllegalArgumentException("Invalid name");
+}
+
+if(!isValidPhoneNumber(PhoneNumber)){
+    throw new IllegalArgumentException("Invalid phone number");
+}
+
+if(!isValidEmail(Emaile)){
+    throw new IllegalArgumentException("Invalid phone email");
+}
+
+this.accountOwnerFullName=Name;
+this.accountOwnerPhoneNumber=PhoneNumber;
+this.accountOwnerEmaile=Emaile;
 this.balance =0;
 this.active=true;
 this.accountID=generateUniqueID();
 }
+
 
 //generateUniqueID Function
 private String generateUniqueID(){
@@ -37,7 +64,6 @@ Random random =new Random();
 String id;
 
 do{
-
 long number =1_000_000_000L+(long)(random.nextDouble()*9_000_000_000L);
 id =String.format("%010d",number);
 
@@ -47,7 +73,49 @@ usedIDs.add(id);
 return id;
 }
 
-//Deposite Function
+
+//Validate the account owner's name
+private boolean isValidName(String name){
+
+if(accountOwnerFullName==null &&
+    accountOwnerFullName.isBlank() &&
+    accountOwnerFullName.matches("[a-zA-Z+")&&
+     accountOwnerFullName.length()<=50 ){
+        return false;
+     }
+
+else 
+    return true;
+} 
+
+
+//Validate the account owner's phone number
+private boolean isValidPhoneNumber(String phonenumber){
+
+if(accountOwnerPhoneNumber== null &&
+    !accountOwnerPhoneNumber.matches("05[0-9]{8}")){
+       return false;
+       }
+
+else
+    return true;
+}
+
+
+//Validate the account owner's email
+private boolean isValidEmail(String email){
+
+if(accountOwnerEmaile==null&&
+   !accountOwnerEmaile.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\\\.[A-Za-z]{2,}$")){
+       return false;
+   }
+
+else 
+    return true;
+}
+
+
+//Deposite Function (Mutator Operation)
 public boolean Deposite(double amount){
 if(this.isActiveAccount()){
  if(amount>0){
@@ -56,7 +124,7 @@ if(this.isActiveAccount()){
 return false;
 }
 
-//Withdraw Function
+//Withdraw Function (Mutator Operation)
 public boolean Withdraw(double amount){
 if (this.isActiveAccount()){
  if(amount>0 && amount<=balance){
@@ -66,7 +134,7 @@ if (this.isActiveAccount()){
 return false;
 }
 
-//Trancfer Function
+//Trancfer Function (Mutator Operation)
 public boolean Trancfer(Account receiver,double amount){
 if(receiver==this){
     return false;
