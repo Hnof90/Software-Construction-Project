@@ -1,15 +1,24 @@
 //This is the model
-import java.util.LinkedList;
+import java.util.HashSet;
 import java.util.Random;
+import java.util.Set;
 
 public class Account{
-private final long accountID;
+private final String accountID;
 private final String accountOwnerFullName;
 private  double balance;
 private String accountOwnerEmaile;
 private final String accountOwnerPhoneNumber;
 private boolean active;
-private static LinkedList<Long> usedIDs = new LinkedList<>();
+private static final Set<String> usedIDs = new HashSet<>();
+
+//Rep invariant :
+// accountID is 10 posetive numbers and nonempty and unique identefaere of the account
+// accountOwnerFullName is the acoount owner name that is nonempty String of letters ONLY and not null 
+// accountOwnerFullName.length<=50
+//
+
+
 
 
 //class cunstroctor
@@ -23,12 +32,15 @@ this.accountID=generateUniqueID();
 }
 
 //generateUniqueID Function
-private long generateUniqueID(){
+private String generateUniqueID(){
 Random random =new Random();
-long id;
+String id;
 
 do{
-id =1_000_000_000L+(long)(random.nextDouble()*9_000_000_000L);
+
+long number =1_000_000_000L+(long)(random.nextDouble()*9_000_000_000L);
+id =String.format("%010d",number);
+
 }while(usedIDs.contains(id));
 usedIDs.add(id);
 
@@ -104,7 +116,7 @@ public String getAccountOwnerPhoneNumber(){
     return accountOwnerPhoneNumber;
 }
 
-public long getAccountID(){
+public String getAccountID(){
     return accountID;
 }
     
