@@ -77,10 +77,10 @@ return id;
 //Validate the account owner's name
 private boolean isValidName(String name){
 
-if(name==null &&
-    name.isBlank() &&
-    name.matches("[a-zA-Z+")&&
-     name.length()<=50 ){
+if(name==null ||
+    name.isBlank() ||
+    !name.matches("[a-zA-Z]+")||
+     name.length()>50 ){
         return false;
      }
 
@@ -92,7 +92,7 @@ else
 //Validate the account owner's phone number
 private boolean isValidPhoneNumber(String phonenumber){
 
-if(phonenumber== null &&
+if(phonenumber== null ||
     !phonenumber.matches("05[0-9]{8}")){
        return false;
        }
@@ -105,8 +105,8 @@ else
 //Validate the account owner's email
 private boolean isValidEmail(String email){
 
-if(email==null&&
-   !email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\\\.[A-Za-z]{2,}$")){
+if(email==null ||
+   !email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")){
        return false;
    }
 
