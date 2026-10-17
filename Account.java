@@ -29,7 +29,7 @@ private static final Set<String> usedIDs = new HashSet<>();
 // The wallet owner phone number is stored in "accountOwnerPhoneNumber"
 // The wallet owner email is stored in "accountOwnerEmaile"
 // The current amount of money available in the wallet is stored in "balance"
-// The wallet considered active and could use the operations only if "active" is true 
+// The wallet considered active  and could use the operations only if "active" is true 
 // The wallet considered inactive and could not use the operations if "active" is false.
 
 
@@ -77,10 +77,10 @@ return id;
 //Validate the account owner's name
 private boolean isValidName(String name){
 
-if(accountOwnerFullName==null &&
-    accountOwnerFullName.isBlank() &&
-    accountOwnerFullName.matches("[a-zA-Z+")&&
-     accountOwnerFullName.length()<=50 ){
+if(name==null &&
+    name.isBlank() &&
+    name.matches("[a-zA-Z+")&&
+     name.length()<=50 ){
         return false;
      }
 
@@ -92,8 +92,8 @@ else
 //Validate the account owner's phone number
 private boolean isValidPhoneNumber(String phonenumber){
 
-if(accountOwnerPhoneNumber== null &&
-    !accountOwnerPhoneNumber.matches("05[0-9]{8}")){
+if(phonenumber== null &&
+    !phonenumber.matches("05[0-9]{8}")){
        return false;
        }
 
@@ -105,8 +105,8 @@ else
 //Validate the account owner's email
 private boolean isValidEmail(String email){
 
-if(accountOwnerEmaile==null&&
-   !accountOwnerEmaile.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\\\.[A-Za-z]{2,}$")){
+if(email==null&&
+   !email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\\\.[A-Za-z]{2,}$")){
        return false;
    }
 
