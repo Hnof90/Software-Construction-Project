@@ -16,7 +16,7 @@ private static final Set<String> usedIDs = new HashSet<>();
 //Rep invariant :
 // accountID (immutable) is 10 unique digits and nonempty and not null identefaere of the account
 // accountOwnerFullName (immutable) is the acoount owner full name that is nonempty and not null String of letters and spaces ONLY  
-// accountOwnerFullName.length<=50
+// accountOwnerFullName.length<=100
 // accountOwnerPhoneNumber (immutable) is nonempty String of Digits ONLY and follow this format '05x xxx xxxx' of saudi phone numbers
 // accountOwnerEmaile (mutable) is nonempty String of letters , digits , special caracters and must follow the staander format for emails 'name@example.com'
 // balance (mutable) is the wallet account amount of money that is ono-nigative number
@@ -65,6 +65,7 @@ String id;
 
 do{
 long number =1_000_000_000L+(long)(random.nextDouble()*9_000_000_000L);
+//
 id =String.format("%010d",number);
 
 }while(usedIDs.contains(id));
@@ -80,7 +81,7 @@ private boolean isValidName(String name){
 if(name==null ||
     name.isBlank() ||
     !name.matches("[a-zA-Z]+")||
-     name.length()>50 ){
+     name.length()>100 ){
         return false;
      }
 
@@ -117,73 +118,98 @@ else
 
 //Deposite Function (Mutator Operation)
 public boolean Deposite(double amount){
-if(this.isActiveAccount()){
- if(amount>0){
- balance+=amount;
- return true;}}
-return false;
+boolean Done=false;
+
+if(this.isActiveAccount()&&
+    amount>0 &&
+    balance>=0)
+    {
+       balance+=amount;
+       Done= true;}
+
+return Done;
 }
 
 //Withdraw Function (Mutator Operation)
 public boolean Withdraw(double amount){
-if (this.isActiveAccount()){
- if(amount>0 && amount<=balance){
- balance-=amount;
- return true;
-}}
-return false;
+boolean Done=false;
+
+if (this.isActiveAccount()&&
+    balance>=0 &&
+    amount>0 && 
+    amount<=balance){
+    
+       balance-=amount;
+       Done= true;
+}
+return Done;
 }
 
 //Trancfer Function (Mutator Operation)
 public boolean Trancfer(Account receiver,double amount){
-if(receiver==this){
-    return false;
-}
-if(receiver==null){
-    return false;
-}
-if(!this.isActiveAccount()){
-    return false;
-}
-if(!receiver.isActiveAccount()){
-    return false;
-}
-if(amount<=0){
-    return false;
-}
-if(this.balance<amount){
-    return false;
+boolean Done=false;
+
+if(receiver==this ||
+   receiver==null ||
+   !this.isActiveAccount() ||
+   !receiver.isActiveAccount() ||
+   amount<=0 ||
+   this.balance<amount)
+{
+    return Done;
 }
 
 this.balance-=amount;
 receiver.balance+=amount;
-return true;
+return Done=true;
 
 }
 
+//ovirride the method equals to compare Account objects ID value NOT the referance
+@Override 
+public boolean equals(Object thatObject){
+//ckeck object type
+if(!(thatObject instanceof Account)) return false;
+//convert object to Account
+Account thatAccount=(Account)thatObject;
+//compare values
+return this.getAccountID() == thatAccount.getAccountID();
+}
+
+
+
+@Override 
+public int hashCode(){
+    //this return is used inestaed og the lecture methode because 
+    //String class already has hashCode() method
+    return accountID.hashCode();
+   
+}
+
+//(Observer operation)
 public boolean isActiveAccount(){
 return active;
 }
 
-
+//(Observer operation)
 public double getBalance(){
     return balance;
  }
 
-
+//(Observer operation)
 public String getAccountOwnerFullName(){
     return accountOwnerFullName;
 }
-
+//(Observer operation)
 public String getAccountOwnerEmaile(){
     return accountOwnerEmaile;
 }
 
-
+//(Observer operation)
 public String getAccountOwnerPhoneNumber(){
     return accountOwnerPhoneNumber;
 }
-
+//(Observer operation)
 public String getAccountID(){
     return accountID;
 }
