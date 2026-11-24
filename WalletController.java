@@ -23,7 +23,14 @@ public class WalletController {
 
         // Create a new Account object
         Account account = new Account(name,phoneNumber,email);
+        
+        // Add the account to the WalletManager
+        boolean isAdded = WalletManager.getInstance().addAccount(account);
 
+        if (!isAdded) {
+            throw new IllegalStateException(
+                "Failed to add the account. Account ID may already exist."); }
+        
         // Initialize the Facade for the new account
         walletFacade = new WalletFacadeImpl(account);
 
@@ -83,7 +90,7 @@ public class WalletController {
 
     //Transfer Money
     // Transfer money to another account
-    public boolean transferMoney(Account receiver,double amount) {
+    public boolean transferMoney(String receiver,double amount) {
 
         if (walletFacade == null ||
             receiver == null ||
@@ -91,11 +98,35 @@ public class WalletController {
 
             return false;
         }
-
+        // Find the receiver's account by ID using the WalletManager
+        Account receiverAccount = WalletManager.getInstance().findAccount(receiver);
+        if (receiverAccount == null) {
+            return false; // Receiver account not found
+        }
+        // Use the Facade to transfer money to the receiver's account
         return walletFacade.trnasferMoneyToAnotherAccount(
-            receiver,
+            receiverAccount,
             amount
         );
+    }
+    
+    //-- Select Account
+    // Select an existing account by ID
+    public boolean selectAccount(String accountID){
+        
+        if (accountID == null || accountID.isBlank()) {
+            return false;
+        }
+
+        // Find the account by ID using the WalletManager
+        Account selectedAccount = WalletManager.getInstance().findAccount(accountID);
+        if (selectedAccount == null) {
+            return false; // Account not found
+        }
+
+        // Initialize the Facade for the selected account
+        walletFacade = new WalletFacadeImpl(selectedAccount);
+        return true;
     }
 
 }

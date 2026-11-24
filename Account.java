@@ -80,7 +80,7 @@ private boolean isValidName(String name){
 
 if(name==null ||
     name.isBlank() ||
-    !name.matches("[a-zA-Z]+")||
+    !name.matches("[a-zA-Z ]+")||
      name.length()>100 ){
         return false;
      }
@@ -173,7 +173,7 @@ if(!(thatObject instanceof Account)) return false;
 //convert object to Account
 Account thatAccount=(Account)thatObject;
 //compare values
-return this.getAccountID() == thatAccount.getAccountID();
+return this.getAccountID().equals(thatAccount.getAccountID());
 }
 
 
