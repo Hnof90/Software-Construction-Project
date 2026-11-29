@@ -19,7 +19,7 @@ private static final Set<String> usedIDs = new HashSet<>();
 // accountOwnerFullName (immutable) is the acoount owner full name that is nonempty and not null String of letters and spaces ONLY  
 // accountOwnerFullName.length<=100
 // accountOwnerPhoneNumber (immutable) is nonempty String of Digits ONLY and follow this format '05x xxx xxxx' of saudi phone numbers
-// accountOwnerEmaile (mutable) is nonempty String of letters , digits , special caracters and must follow the staander format for emails 'name@example.com'
+// accountOwnerEmaile (immutable) is nonempty String of letters , digits , special caracters and must follow the staander format for emails 'name@example.com'
 // balance (mutable) is the wallet account amount of money that is ono-nigative number
 // active (immutable) is the wallet account statuse that is TRUE ones the object is crated
 
@@ -58,8 +58,11 @@ this.active=true;
 this.accountID=generateUniqueID();
 }
 
-
-//generateUniqueID Function
+/**
+ * Generate unique ID when new account created
+ * 
+ * @return String unique ID for the account 
+ */
 private String generateUniqueID(){
 Random random =new Random();
 String id;
@@ -75,8 +78,12 @@ usedIDs.add(id);
 return id;
 }
 
-
-//Validate the account owner's name
+/**
+ * Validate the account owner's name
+ * @param name (String) , the account owner's name
+ * @return true if the name is valid 
+ * @return false if the name is not valid 
+ */
 private boolean isValidName(String name){
 
 if(name==null ||
@@ -90,8 +97,12 @@ else
     return true;
 } 
 
-
-//Validate the account owner's phone number
+/**
+ * Validate the account owner's phone number
+ * @param phonenumber (String) , the ccount owner's phone number
+ * @return true if the  phone number is valid 
+ * @return false if the  phone number is not valid 
+ */
 private boolean isValidPhoneNumber(String phonenumber){
 
 if(phonenumber== null ||
@@ -103,8 +114,12 @@ else
     return true;
 }
 
-
-//Validate the account owner's email
+/**
+ * Validate the account owner's email
+ * @param email (String) , the account owner's email
+ * @return true if the email is valid 
+ * @return false if the email is not valid 
+ */
 private boolean isValidEmail(String email){
 
 if(email==null ||
@@ -116,8 +131,12 @@ else
     return true;
 }
 
-
-//Deposite Function (Mutator Operation)
+/**
+ * Deposite money to the account , (Mutator Operation)
+ * @param amount (double) , the amount of money that the user wants to deposite to the account
+ * @return true if the deposite process done successfully
+ * @return false if the deposite process dosen't done successfully
+ */
 public boolean Deposite(double amount){
 boolean Done=false;
 
@@ -131,7 +150,12 @@ if(this.isActiveAccount()&&
 return Done;
 }
 
-//Withdraw Function (Mutator Operation)
+/**
+ * Withdraw money from the account , (Mutator Operation)
+ * @param amount (double) , the amount of money that the user wants to Withdraw from the account
+ * @return true if the Withdraw process done successfully
+ * @return false if the Withdraw process dosen't done successfully
+ */
 public boolean Withdraw(double amount){
 boolean Done=false;
 
@@ -146,7 +170,12 @@ if (this.isActiveAccount()&&
 return Done;
 }
 
-//Trancfer Function (Mutator Operation)
+/**
+ * Trancfer money to other account , (Mutator Operation)
+ * @param amount (double) , the amount of money that the user wants to Trancfer to other account
+ * @return true if the Trancfer process done successfully
+ * @return false if the Trancfer process dosen't done successfully
+ */
 public boolean Trancfer(Account receiver,double amount){
 boolean Done=false;
 
